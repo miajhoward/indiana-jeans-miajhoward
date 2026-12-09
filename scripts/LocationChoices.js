@@ -18,9 +18,12 @@ export const LocationChoices = async () => {
             <h2>What type of area do you live in?</h2>
     `;
 
-  for (const location of locations) {
-    html += `<input type="radio" name="location" value="${location.id}" /> ${location.label}`;
-  }
+  // ← the for loop was here; the .map() goes here instead
+  const locationHTML = locations.map((location) => {
+    return `<input type="radio" name="location" value="${location.id}" /> ${location.label}`;
+  });
+
+  html += locationHTML.join("");
 
   html += `
         </div>
