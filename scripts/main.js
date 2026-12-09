@@ -18,5 +18,5 @@ const render = async () => {
         ${submissionsHTML}
     `;
 };
-
+document.addEventListener("newSubmissionCreated", render);
 render();
